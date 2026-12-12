@@ -1,0 +1,6 @@
+/build/
+/.cache/
+*.swp
+*.log
+# CubeMX output is intentionally excluded from archive; put it here locally:
+/cube/

@@ -1,0 +1,57 @@
+{
+    "cmake.cmakePath": "/usr/bin/cmake",
+    "cmake.useCMakePresets": "always",
+    "cmake.configureOnOpen": false,
+    "cmake.exportCompileCommandsFile": true,
+
+    "C_Cpp.default.configurationProvider": "ms-vscode.cmake-tools",
+    "C_Cpp.formatting": "clangFormat",
+    "C_Cpp.clang_format_style": "file",
+
+    "files.associations": {
+        "*.h": "c"
+    },
+
+    "[c]": {
+        "editor.defaultFormatter": "ms-vscode.cpptools",
+        "editor.formatOnSave": true,
+        "editor.tabSize": 4,
+        "editor.insertSpaces": true
+    },
+
+    "editor.fontSize": 14,
+    "editor.lineHeight": 23,
+    "editor.fontFamily": "'JetBrains Mono', 'Fira Code', 'DejaVu Sans Mono', monospace",
+    "editor.fontLigatures": true,
+
+    "editor.rulers": [100],
+    "editor.minimap.enabled": false,
+
+    "editor.bracketPairColorization.enabled": true,
+    "editor.guides.bracketPairs": "active",
+    "editor.guides.indentation": true,
+
+    "editor.renderWhitespace": "selection",
+    "editor.smoothScrolling": true,
+    "editor.cursorSmoothCaretAnimation": "on",
+    "editor.wordWrap": "off",
+
+    "editor.linkedEditing": true,
+    "editor.stickyScroll.enabled": true,
+
+    "files.trimTrailingWhitespace": true,
+    "files.insertFinalNewline": true,
+    "files.trimFinalNewlines": true,
+    "files.eol": "\n",
+
+    "explorer.compactFolders": false,
+
+    "search.exclude": {
+        "**/build/**": true,
+        "**/cube/Drivers/**": true
+    },
+
+    "files.watcherExclude": {
+        "**/build/**": true
+    }
+}

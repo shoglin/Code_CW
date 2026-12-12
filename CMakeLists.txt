@@ -1,0 +1,37 @@
+cmake_minimum_required(VERSION 3.22)
+project(ManipulatorSTM32F407 LANGUAGES C ASM)
+
+set(CMAKE_C_STANDARD 11)
+set(CMAKE_C_STANDARD_REQUIRED ON)
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+option(MANIPULATOR_STM32 "Build Cortex-M4 firmware against CubeMX-generated files in cube/" OFF)
+option(APP_POT_CALIBRATION_READY "Host-only simulated calibrated potentiometers" OFF)
+option(APP_ENABLE_IWDG "Enable watchdog refresh after integration" OFF)
+
+set(APP_SOURCES
+    src/app.c src/app_state.c src/protocol.c src/uart_rx.c src/uart_tx.c
+    src/response.c src/feedback.c src/driver_monitor.c src/diagnostics.c
+    src/protection.c src/position_control.c src/motor_outputs.c src/watchdog.c)
+add_library(manipulator_app STATIC ${APP_SOURCES})
+target_include_directories(manipulator_app PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/include")
+if(APP_POT_CALIBRATION_READY)
+    target_compile_definitions(manipulator_app PUBLIC APP_POT_CALIBRATION_READY=1)
+endif()
+if(APP_ENABLE_IWDG)
+    target_compile_definitions(manipulator_app PUBLIC APP_ENABLE_IWDG=1)
+endif()
+target_compile_options(manipulator_app PRIVATE -Wall -Wextra -Wpedantic)
+
+if(MANIPULATOR_STM32)
+    include(cmake/stm32_f407.cmake)
+else()
+    add_library(board_host STATIC platform/host/board_host.c)
+    target_include_directories(board_host PUBLIC include platform/host)
+    target_link_libraries(board_host PRIVATE manipulator_app)
+    add_executable(manipulator_demo tests/demo.c)
+    target_link_libraries(manipulator_demo PRIVATE manipulator_app board_host m)
+    enable_testing()
+    add_executable(manipulator_tests tests/test_app.c)
+    target_link_libraries(manipulator_tests PRIVATE manipulator_app board_host m)
+    add_test(NAME manipulator_tests COMMAND manipulator_tests)
+endif()

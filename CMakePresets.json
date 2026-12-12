@@ -1,0 +1,67 @@
+{
+  "version": 3,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 22,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "host-debug",
+      "displayName": "Host debug + tests (no STM32 toolchain required)",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/host",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "MANIPULATOR_STM32": "OFF",
+        "APP_POT_CALIBRATION_READY": "ON"
+      }
+    },
+    {
+      "name": "stm32-debug",
+      "displayName": "STM32F407 GCC / HAL (requires CubeMX-generated cube/)",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/stm32",
+      "toolchainFile": "${sourceDir}/cmake/arm-none-eabi.cmake",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "MANIPULATOR_STM32": "ON"
+      }
+    },
+    {
+      "name": "stm32-watchdog-debug",
+      "displayName": "STM32F407 GCC / HAL + IWDG enabled (only with IWDG IOC variant)",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/stm32-iwdg",
+      "toolchainFile": "${sourceDir}/cmake/arm-none-eabi.cmake",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "MANIPULATOR_STM32": "ON",
+        "APP_ENABLE_IWDG": "ON"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "host-debug",
+      "configurePreset": "host-debug"
+    },
+    {
+      "name": "stm32-debug",
+      "configurePreset": "stm32-debug"
+    },
+    {
+      "name": "stm32-watchdog-debug",
+      "configurePreset": "stm32-watchdog-debug"
+    }
+  ],
+  "testPresets": [
+    {
+      "name": "host-debug",
+      "configurePreset": "host-debug",
+      "output": {
+        "outputOnFailure": true
+      }
+    }
+  ]
+}

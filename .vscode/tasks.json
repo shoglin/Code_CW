@@ -1,0 +1,43 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "CMake: configure host",
+            "type": "shell",
+            "command": "cmake --preset host-debug",
+            "problemMatcher": []
+        },
+        {
+            "label": "CMake: build host",
+            "type": "shell",
+            "command": "cmake --build --preset host-debug",
+            "group": "build",
+            "problemMatcher": ["$gcc"]
+        },
+        {
+            "label": "CTest: host",
+            "type": "shell",
+            "command": "ctest --preset host-debug",
+            "problemMatcher": []
+        },
+        {
+            "label": "CMake: configure STM32 (IWDG)",
+            "type": "shell",
+            "command": "cmake --preset stm32-watchdog-debug",
+            "problemMatcher": []
+        },
+        {
+            "label": "CMake: build STM32 (IWDG)",
+            "type": "shell",
+            "command": "cmake --build --preset stm32-watchdog-debug",
+            "dependsOn": [
+                "CMake: configure STM32 (IWDG)"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": ["$gcc"]
+        }
+    ]
+}

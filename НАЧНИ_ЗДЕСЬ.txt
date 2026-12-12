@@ -1,0 +1,12 @@
+ПРОЕКТ STM32F407VGT6 — CUBEMX + CMAKE + VS CODE
+
+1) Открой cube/ManipulatorF407.ioc в STM32CubeMX / CubeIDE.
+2) Проверь JTAG, HSE 8 МГц, TIM1_CH3N PE12, три DMA и безопасные уровни.
+3) Нажми Generate Code, чтобы CubeMX поставил HAL/CMSIS в cube/.
+4) Из корня: python tools/patch_cubemx_main.py
+5) Из корня: cmake --preset stm32-debug
+6) Из корня: cmake --build --preset stm32-debug
+
+Пока CubeMX не сгенерировал HAL/CMSIS, ARM-сборка не завершится.
+До запуска двигателей задай реальные значения ПИД и калибровок, проверь сигналы.
+Подробно: docs/IOC_SETUP_RU.md, README.md.
